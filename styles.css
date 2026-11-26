@@ -96,56 +96,86 @@ h1 .accent { color: var(--cyan); }
 .btn-line { border-style: dashed; border-color: var(--dash); color: var(--paper); }
 .btn-line:hover { border-color: var(--cyan); background: rgba(0, 169, 220, .08); }
 
-/* Schéma de connexion */
-.connection-card {
+/* Cartographie du réseau */
+.network-card {
   position: relative;
-  border: 1px dashed var(--dash);
-  background: rgba(34, 56, 97, .28);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  padding: 26px 26px 24px;
+  isolation: isolate;
+  perspective: 900px;
+  --network-tilt-x: 12deg;
+  --network-y-left: -12deg;
+  --network-y-right: -6deg;
+  --network-z-left: -3deg;
+  --network-z-right: 1deg;
+  padding: 18px 0 14px;
   margin-top: 14px;
 }
-.connection-card::before, .connection-card::after { /* croix de repérage */
-  content: "+"; position: absolute; font-family: var(--mono); font-size: 14px; color: var(--cyan); opacity: .7;
+.network-card::before {
+  content: ""; position: absolute; z-index: -1; inset: -48px -52px -32px; pointer-events: none;
+  background: radial-gradient(ellipse at 52% 48%, rgba(35, 101, 173, .26), rgba(0, 169, 220, .08) 45%, transparent 72%);
 }
-.connection-card::before { top: -11px; left: -7px; }
-.connection-card::after { bottom: -11px; right: -7px; }
-.connection-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-faint); padding-bottom: 18px; border-bottom: 1px dashed var(--dash-soft); }
-.connection-head span:last-child { color: var(--teal); }
-.connection-flow { list-style: none; margin-top: 26px; }
-.connection-node { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 18px; min-height: 100px; }
-.connection-node:last-child { min-height: 0; }
-.connection-node:not(:last-child)::before { content: ""; position: absolute; left: 18px; top: 38px; bottom: 0; border-left: 1px dashed var(--dash); }
-.connection-index { position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--dash); background: var(--navy); font-family: var(--mono); font-size: 10px; color: var(--cyan); }
-.connection-node:nth-child(2) .connection-index { background: var(--cyan); border-color: var(--cyan); color: var(--navy); font-weight: 700; box-shadow: 0 0 0 5px rgba(0, 169, 220, .1); }
-.connection-copy { padding-top: 1px; }
-.connection-copy strong { display: block; font-size: 16px; line-height: 1.4; }
-.connection-copy p { margin-top: 5px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
-.connection-foot { margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--dash-soft); font-size: 12px; line-height: 1.6; color: var(--teal); }
+.network-map {
+  display: block; width: 100%; height: auto; margin-block: 16px 12px; overflow: visible; font-family: var(--mono);
+  transform: rotateX(var(--network-tilt-x)) rotateY(var(--network-y-left)) rotateZ(var(--network-z-left));
+}
+.network-floor ellipse:not(:first-child) { fill: none; stroke: rgba(0, 169, 220, .14); stroke-width: 1; stroke-dasharray: 2 9; }
+.network-traces path { fill: none; stroke: rgba(0, 169, 220, .32); stroke-width: 1; stroke-dasharray: 3 5; }
+.network-signals path { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 12 100; stroke-dashoffset: 12; opacity: 0; filter: drop-shadow(0 0 4px var(--cyan)); }
+.network-halo { opacity: .75; }
+.network-orbit { fill: none; stroke: var(--dash); stroke-width: 1; stroke-dasharray: 2 8; transform-origin: 200px 155px; }
+.network-shadow { fill: #0B172D; stroke: rgba(0, 169, 220, .2); stroke-width: 1; filter: drop-shadow(0 9px 8px rgba(3, 10, 25, .55)); }
+.network-domain .network-face, .network-endpoint .network-face { fill: url(#network-node-surface); stroke: var(--cyan); stroke-width: 1.5; }
+.network-domain .network-face { stroke: var(--teal); }
+.network-code { fill: var(--cyan); font-size: 12px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.network-domain .network-code { fill: var(--teal); }
+.network-label { fill: var(--ink-soft); font-size: 12px; letter-spacing: .04em; text-anchor: middle; }
+.network-hub .network-face { fill: url(#network-core-surface); stroke: var(--cyan); stroke-width: 2; filter: drop-shadow(0 0 12px rgba(0, 169, 220, .32)); }
+.network-hub > text:not(.network-label) { fill: var(--paper); font-size: 24px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.network-hub .network-label { fill: var(--paper); font-size: 13px; font-weight: 700; }
+.network-destination .network-face { stroke: var(--teal); }
+.network-destination .network-code { fill: var(--teal); }
 
-/* Le parcours s'anime une fois que la carte entre dans le viewport */
-.connection-card.reveal-in .connection-node { animation: connection-enter .5s ease-out both; }
-.connection-card.reveal-in .connection-node:nth-child(1) { animation-delay: .2s; }
-.connection-card.reveal-in .connection-node:nth-child(2) { animation-delay: .6s; }
-.connection-card.reveal-in .connection-node:nth-child(3) { animation-delay: 1s; }
-.connection-card.reveal-in .connection-node:not(:last-child)::before { animation: connection-draw .4s ease-out both; transform-origin: top; }
-.connection-card.reveal-in .connection-node:nth-child(1)::before { animation-delay: .45s; }
-.connection-card.reveal-in .connection-node:nth-child(2)::before { animation-delay: .85s; }
-.connection-card.reveal-in .connection-node:nth-child(2) .connection-index { animation: connection-pulse 3s ease-in-out 1.3s infinite; }
-.connection-card.reveal-in .connection-foot { animation: connection-enter .5s ease-out 1.35s both; }
+/* Les impulsions parcourent les expertises avant de repartir vers le consultant */
+.network-card.reveal-in .network-map { animation: network-sway 12s ease-in-out infinite; }
+.network-card.reveal-in .network-signals path { animation: network-signal 4.8s linear infinite; }
+.network-card.reveal-in .network-signals path:nth-child(2) { animation-delay: .5s; }
+.network-card.reveal-in .network-signals path:nth-child(3) { animation-delay: .8s; }
+.network-card.reveal-in .network-signals path:nth-child(4) { animation-delay: 1.1s; }
+.network-card.reveal-in .network-signals path:nth-child(5) { animation-delay: 1.4s; }
+.network-card.reveal-in .network-signals path:nth-child(6) { animation-delay: 1.7s; }
+.network-card.reveal-in .network-signals path:nth-child(7) { animation-delay: 2.2s; stroke: var(--teal); }
+.network-card.reveal-in .network-domain .network-face { animation: network-node-flare 4.8s ease-out infinite; }
+.network-card.reveal-in .network-domain-1 .network-face { animation-delay: .5s; }
+.network-card.reveal-in .network-domain-2 .network-face { animation-delay: .8s; }
+.network-card.reveal-in .network-domain-3 .network-face { animation-delay: 1.1s; }
+.network-card.reveal-in .network-domain-4 .network-face { animation-delay: 1.4s; }
+.network-card.reveal-in .network-domain-5 .network-face { animation-delay: 1.7s; }
+.network-card.reveal-in .network-orbit { animation: network-rotate 20s linear infinite; }
+.network-card.reveal-in .network-halo { animation: network-breathe 3.2s ease-in-out infinite; }
+.network-card.reveal-in .network-hub .network-face { animation: network-hub-flare 4.8s ease-in-out infinite; }
+.network-card.reveal-in .network-destination .network-face { animation: network-arrival 4.8s ease-in-out infinite; }
 
-@keyframes connection-enter {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes network-sway {
+  0%, 100% { transform: rotateX(var(--network-tilt-x)) rotateY(var(--network-y-left)) rotateZ(var(--network-z-left)); }
+  50% { transform: rotateX(var(--network-tilt-x)) rotateY(var(--network-y-right)) rotateZ(var(--network-z-right)); }
 }
-@keyframes connection-draw {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+@keyframes network-signal {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  3%, 16% { opacity: 1; }
+  20%, 100% { stroke-dashoffset: -100; opacity: 0; }
 }
-@keyframes connection-pulse {
-  0%, 100% { box-shadow: 0 0 0 5px rgba(0, 169, 220, .1); }
-  50% { box-shadow: 0 0 0 10px rgba(0, 169, 220, .03); }
+@keyframes network-rotate { to { transform: rotate(360deg); } }
+@keyframes network-breathe { 50% { opacity: .4; } }
+@keyframes network-node-flare {
+  0%, 18%, 100% { stroke-width: 1.5; }
+  7% { stroke-width: 3; }
+}
+@keyframes network-hub-flare {
+  0%, 12%, 65%, 100% { stroke-width: 2; }
+  30% { stroke-width: 4; }
+}
+@keyframes network-arrival {
+  0%, 56%, 75%, 100% { stroke-width: 1; }
+  65% { stroke-width: 3; }
 }
 
 .hero-meta {
@@ -235,7 +265,7 @@ h2 em { font-style: normal; color: var(--cyan); }
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .connection-card { max-width: 560px; margin-top: 0; }
+  .network-card { max-width: 560px; margin-top: 0; }
   .dossier-grid { grid-template-columns: 110px 1fr; gap: 32px; }
   .rail-num { font-size: 44px; }
   .rail-label { top: calc(110px + 52px); }
@@ -255,7 +285,14 @@ h2 em { font-style: normal; color: var(--cyan); }
 }
 @media (max-width: 720px) {
   .container { width: min(100% - 40px, 480px); }
-  .connection-card { padding: 22px 20px; }
+  .network-card {
+    padding: 14px 0 8px;
+    --network-tilt-x: 8deg;
+    --network-y-left: -7deg;
+    --network-y-right: -3deg;
+    --network-z-left: -2deg;
+    --network-z-right: 1deg;
+  }
   .dossier-grid { grid-template-columns: 1fr; gap: 0; }
   .dossier-rail { border-right: 0; border-bottom: 1px dashed var(--dash); padding: 0 0 14px; margin-bottom: 28px; display: flex; align-items: baseline; gap: 16px; }
   .rail-num, .rail-label { position: static; }
@@ -265,12 +302,28 @@ h2 em { font-style: normal; color: var(--cyan); }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .hero-ctas .btn { flex: 1 1 auto; justify-content: center; }
 }
+@media (max-width: 400px) {
+  .network-map .network-label { font-size: 14px; }
+  .network-map .network-code { font-size: 15px; }
+  .network-card {
+    --network-tilt-x: 0deg;
+    --network-y-left: -2deg;
+    --network-y-right: 2deg;
+    --network-z-left: -1deg;
+    --network-z-right: 1deg;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
-  .connection-card.reveal-in .connection-node,
-  .connection-card.reveal-in .connection-node::before,
-  .connection-card.reveal-in .connection-node .connection-index,
-  .connection-card.reveal-in .connection-foot { animation: none; }
+  .network-card.reveal-in .network-map,
+  .network-card.reveal-in .network-signals path,
+  .network-card.reveal-in .network-domain .network-face,
+  .network-card.reveal-in .network-orbit,
+  .network-card.reveal-in .network-halo,
+  .network-card.reveal-in .network-hub .network-face,
+  .network-card.reveal-in .network-destination .network-face { animation: none; }
+  .network-signals path { opacity: 0; }
+  .network-map { transform: none; }
 }

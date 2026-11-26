@@ -63,35 +63,103 @@
             </div>
           </div>
 
-          <aside class="connection-card" data-reveal="2" aria-label="Du projet au bon consultant">
-            <div class="connection-head">
-              <span>NX / CONNEXION</span>
-              <span>BESOIN → EXPERTISE</span>
-            </div>
-            <ol class="connection-flow">
-              <li class="connection-node">
-                <span class="connection-index" aria-hidden="true">01</span>
-                <div class="connection-copy">
-                  <strong>Votre projet</strong>
-                  <p>Contexte · contraintes · objectifs</p>
-                </div>
-              </li>
-              <li class="connection-node">
-                <span class="connection-index" aria-hidden="true">02</span>
-                <div class="connection-copy">
-                  <strong>Nexeria</strong>
-                  <p>Qualifier · connecter · suivre</p>
-                </div>
-              </li>
-              <li class="connection-node">
-                <span class="connection-index" aria-hidden="true">03</span>
-                <div class="connection-copy">
-                  <strong>Le bon consultant</strong>
-                  <p>Une expertise adaptée au terrain</p>
-                </div>
-              </li>
-            </ol>
-            <p class="connection-foot">Une mission claire, du premier échange à la réalisation.</p>
+          <aside class="network-card" data-reveal="2" aria-label="Du projet au bon consultant">
+            <svg class="network-map" viewBox="0 0 400 310" role="img" aria-labelledby="network-title network-desc">
+              <title id="network-title">Le réseau d’expertises Nexeria</title>
+              <desc id="network-desc">Votre projet est relié au bon consultant par Nexeria, au croisement de cinq expertises : ingénierie, cloud, web, intelligence artificielle et conseil.</desc>
+              <defs>
+                <radialGradient id="network-halo">
+                  <stop stop-color="#00A9DC" stop-opacity=".24"></stop>
+                  <stop offset="1" stop-color="#00A9DC" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="network-floor-glow">
+                  <stop stop-color="#2365AD" stop-opacity=".42"></stop>
+                  <stop offset=".55" stop-color="#2365AD" stop-opacity=".13"></stop>
+                  <stop offset="1" stop-color="#2365AD" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="network-node-surface" x2=".8" y2="1">
+                  <stop stop-color="#264B72"></stop>
+                  <stop offset="1" stop-color="#101A34"></stop>
+                </linearGradient>
+                <linearGradient id="network-core-surface" x2=".8" y2="1">
+                  <stop stop-color="#3076A7"></stop>
+                  <stop offset="1" stop-color="#1B345D"></stop>
+                </linearGradient>
+              </defs>
+              <g class="network-floor">
+                <ellipse cx="200" cy="164" rx="194" ry="110" fill="url(#network-floor-glow)"></ellipse>
+                <ellipse cx="200" cy="164" rx="170" ry="91"></ellipse>
+                <ellipse cx="200" cy="164" rx="122" ry="64"></ellipse>
+              </g>
+              <g class="network-traces">
+                <path d="M 64 155 Q 130 143 200 155"></path>
+                <path d="M 86 55 Q 122 100 200 155"></path>
+                <path d="M 200 42 Q 183 102 200 155"></path>
+                <path d="M 314 55 Q 280 100 200 155"></path>
+                <path d="M 110 258 Q 138 207 200 155"></path>
+                <path d="M 290 258 Q 267 208 200 155"></path>
+                <path d="M 200 155 Q 271 143 336 155"></path>
+              </g>
+              <g class="network-signals">
+                <path d="M 64 155 Q 130 143 200 155" pathLength="100"></path>
+                <path d="M 86 55 Q 122 100 200 155" pathLength="100"></path>
+                <path d="M 200 42 Q 183 102 200 155" pathLength="100"></path>
+                <path d="M 314 55 Q 280 100 200 155" pathLength="100"></path>
+                <path d="M 110 258 Q 138 207 200 155" pathLength="100"></path>
+                <path d="M 290 258 Q 267 208 200 155" pathLength="100"></path>
+                <path d="M 200 155 Q 271 143 336 155" pathLength="100"></path>
+              </g>
+              <circle class="network-halo" cx="200" cy="155" r="77" fill="url(#network-halo)"></circle>
+              <circle class="network-orbit" cx="200" cy="155" r="52"></circle>
+              <g class="network-domain network-domain-1">
+                <circle class="network-shadow" cx="86" cy="62" r="17"></circle>
+                <circle class="network-face" cx="86" cy="55" r="17"></circle>
+                <text class="network-code" x="86" y="55">IT</text>
+                <text class="network-label" x="86" y="26">INGÉNIERIE</text>
+              </g>
+              <g class="network-domain network-domain-2">
+                <circle class="network-shadow" cx="200" cy="49" r="17"></circle>
+                <circle class="network-face" cx="200" cy="42" r="17"></circle>
+                <text class="network-code" x="200" y="42">CL</text>
+                <text class="network-label" x="200" y="13">CLOUD</text>
+              </g>
+              <g class="network-domain network-domain-3">
+                <circle class="network-shadow" cx="314" cy="62" r="17"></circle>
+                <circle class="network-face" cx="314" cy="55" r="17"></circle>
+                <text class="network-code" x="314" y="55">WB</text>
+                <text class="network-label" x="314" y="26">WEB</text>
+              </g>
+              <g class="network-domain network-domain-4">
+                <circle class="network-shadow" cx="110" cy="265" r="17"></circle>
+                <circle class="network-face" cx="110" cy="258" r="17"></circle>
+                <text class="network-code" x="110" y="258">IA</text>
+                <text class="network-label" x="110" y="289">IA</text>
+              </g>
+              <g class="network-domain network-domain-5">
+                <circle class="network-shadow" cx="290" cy="265" r="17"></circle>
+                <circle class="network-face" cx="290" cy="258" r="17"></circle>
+                <text class="network-code" x="290" y="258">CO</text>
+                <text class="network-label" x="290" y="289">CONSEIL</text>
+              </g>
+              <g class="network-endpoint">
+                <circle class="network-shadow" cx="64" cy="164" r="24"></circle>
+                <circle class="network-face" cx="64" cy="155" r="24"></circle>
+                <text class="network-code" x="64" y="155">01</text>
+                <text class="network-label" x="64" y="192">PROJET</text>
+              </g>
+              <g class="network-endpoint network-destination">
+                <circle class="network-shadow" cx="336" cy="164" r="24"></circle>
+                <circle class="network-face" cx="336" cy="155" r="24"></circle>
+                <text class="network-code" x="336" y="155">03</text>
+                <text class="network-label" x="336" y="192">CONSULTANT</text>
+              </g>
+              <g class="network-hub">
+                <circle class="network-shadow" cx="200" cy="168" r="39"></circle>
+                <circle class="network-face" cx="200" cy="155" r="39"></circle>
+                <text x="200" y="155">NX</text>
+                <text class="network-label" x="200" y="215">NEXERIA</text>
+              </g>
+            </svg>
           </aside>
         </div>
         <div class="container hero-meta" aria-hidden="true">
