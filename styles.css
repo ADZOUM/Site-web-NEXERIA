@@ -96,8 +96,8 @@ h1 .accent { color: var(--cyan); }
 .btn-line { border-style: dashed; border-color: var(--dash); color: var(--paper); }
 .btn-line:hover { border-color: var(--cyan); background: rgba(0, 169, 220, .08); }
 
-/* Carte fiche de mission */
-.spec-card {
+/* Schéma de connexion */
+.connection-card {
   position: relative;
   border: 1px dashed var(--dash);
   background: rgba(34, 56, 97, .28);
@@ -106,21 +106,47 @@ h1 .accent { color: var(--cyan); }
   padding: 26px 26px 24px;
   margin-top: 14px;
 }
-.spec-card::before, .spec-card::after { /* croix de repérage */
+.connection-card::before, .connection-card::after { /* croix de repérage */
   content: "+"; position: absolute; font-family: var(--mono); font-size: 14px; color: var(--cyan); opacity: .7;
 }
-.spec-card::before { top: -11px; left: -7px; }
-.spec-card::after { bottom: -11px; right: -7px; }
-.spec-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--ink-faint); padding-bottom: 18px; border-bottom: 1px dashed var(--dash-soft); margin-bottom: 6px; }
-.spec-status { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); }
-.spec-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 8px var(--teal); }
-.spec-rows { font-size: 13px; }
-.spec-row { display: grid; grid-template-columns: 86px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--dash-soft); }
-.spec-row dt { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); padding-top: 2px; }
-.spec-row dd { line-height: 1.6; color: var(--ink-soft); }
-.spec-action { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; font-size: 13px; font-weight: 700; color: var(--cyan); }
-.spec-action span { transition: transform .2s; }
-.spec-action:hover span { transform: translateX(4px); }
+.connection-card::before { top: -11px; left: -7px; }
+.connection-card::after { bottom: -11px; right: -7px; }
+.connection-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--ink-faint); padding-bottom: 18px; border-bottom: 1px dashed var(--dash-soft); }
+.connection-head span:last-child { color: var(--teal); }
+.connection-flow { list-style: none; margin-top: 26px; }
+.connection-node { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: 18px; min-height: 100px; }
+.connection-node:last-child { min-height: 0; }
+.connection-node:not(:last-child)::before { content: ""; position: absolute; left: 18px; top: 38px; bottom: 0; border-left: 1px dashed var(--dash); }
+.connection-index { position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--dash); background: var(--navy); font-family: var(--mono); font-size: 10px; color: var(--cyan); }
+.connection-node:nth-child(2) .connection-index { background: var(--cyan); border-color: var(--cyan); color: var(--navy); font-weight: 700; box-shadow: 0 0 0 5px rgba(0, 169, 220, .1); }
+.connection-copy { padding-top: 1px; }
+.connection-copy strong { display: block; font-size: 16px; line-height: 1.4; }
+.connection-copy p { margin-top: 5px; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
+.connection-foot { margin-top: 26px; padding-top: 18px; border-top: 1px dashed var(--dash-soft); font-size: 12px; line-height: 1.6; color: var(--teal); }
+
+/* Le parcours s'anime une fois que la carte entre dans le viewport */
+.connection-card.reveal-in .connection-node { animation: connection-enter .5s ease-out both; }
+.connection-card.reveal-in .connection-node:nth-child(1) { animation-delay: .2s; }
+.connection-card.reveal-in .connection-node:nth-child(2) { animation-delay: .6s; }
+.connection-card.reveal-in .connection-node:nth-child(3) { animation-delay: 1s; }
+.connection-card.reveal-in .connection-node:not(:last-child)::before { animation: connection-draw .4s ease-out both; transform-origin: top; }
+.connection-card.reveal-in .connection-node:nth-child(1)::before { animation-delay: .45s; }
+.connection-card.reveal-in .connection-node:nth-child(2)::before { animation-delay: .85s; }
+.connection-card.reveal-in .connection-node:nth-child(2) .connection-index { animation: connection-pulse 3s ease-in-out 1.3s infinite; }
+.connection-card.reveal-in .connection-foot { animation: connection-enter .5s ease-out 1.35s both; }
+
+@keyframes connection-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes connection-draw {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes connection-pulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(0, 169, 220, .1); }
+  50% { box-shadow: 0 0 0 10px rgba(0, 169, 220, .03); }
+}
 
 .hero-meta {
   position: relative;
@@ -209,7 +235,7 @@ h2 em { font-style: normal; color: var(--cyan); }
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .spec-card { max-width: 560px; margin-top: 0; }
+  .connection-card { max-width: 560px; margin-top: 0; }
   .dossier-grid { grid-template-columns: 110px 1fr; gap: 32px; }
   .rail-num { font-size: 44px; }
   .rail-label { top: calc(110px + 52px); }
@@ -229,6 +255,7 @@ h2 em { font-style: normal; color: var(--cyan); }
 }
 @media (max-width: 720px) {
   .container { width: min(100% - 40px, 480px); }
+  .connection-card { padding: 22px 20px; }
   .dossier-grid { grid-template-columns: 1fr; gap: 0; }
   .dossier-rail { border-right: 0; border-bottom: 1px dashed var(--dash); padding: 0 0 14px; margin-bottom: 28px; display: flex; align-items: baseline; gap: 16px; }
   .rail-num, .rail-label { position: static; }
@@ -242,4 +269,8 @@ h2 em { font-style: normal; color: var(--cyan); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   [data-reveal] { opacity: 1; transform: none; }
+  .connection-card.reveal-in .connection-node,
+  .connection-card.reveal-in .connection-node::before,
+  .connection-card.reveal-in .connection-node .connection-index,
+  .connection-card.reveal-in .connection-foot { animation: none; }
 }
